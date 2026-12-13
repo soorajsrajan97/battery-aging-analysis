@@ -25,7 +25,7 @@ the NASA Li-ion Battery Aging dataset.
 ```
 battery-aging-analysis/
 ├── Data/Raw/                     # NASA .mat test files, 4 cells (~56 MB)
-├── docs/capacity_fade.png        # Figure used in this README
+├── docs/                         # Figures used in this README
 ├── README.txt                    # dataset description shipped with the NASA archive
 ├── BatteryAnalysis_main.ipynb    # Analysis notebook, start here
 ├── dataparsing.py                # .mat file -> per-cycle Python records
@@ -132,6 +132,12 @@ model has never seen. It returns per-cell MAE/RMSE in cycles and the predictions
 With end of life at 80 % SOH the four cells reach it after 61 (B0006), 75 (B0018), 101 (B0005)
 and 124 (B0007) discharge cycles. Leave-one-cell-out, the model predicts RUL with **10–19
 cycles MAE per cell (12.7 on average)**.
+
+![Predicted against true RUL for the held-out cells](docs/rul_prediction.png)
+
+The scatter shows what the MAE hides: B0007 (green) is systematically under-predicted. It lives
+124 cycles and no training cell gets past 101, and a Random Forest cannot extrapolate beyond the
+target values it has seen. Every other point sits close to the diagonal.
 
 Validation is leave-one-cell-out, not a random split: a random split would train and test on
 the same cell's neighbouring cycles and report an optimistic error. The cells in this dataset
