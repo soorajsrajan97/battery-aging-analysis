@@ -22,7 +22,7 @@ the NASA Li-ion Battery Aging dataset.
 
 ```
 battery-aging-analysis/
-├── Data/Raw/                     # NASA .mat files (not in the repo, see below)
+├── Data/Raw/                     # NASA .mat test files, 4 cells (~56 MB)
 ├── README.txt                    # dataset description shipped with the NASA archive
 ├── BatteryAnalysis_main.ipynb    # Analysis notebook, start here
 ├── dataparsing.py                # .mat file -> per-cycle Python records
@@ -43,11 +43,12 @@ pip install -r requirements.txt
 
 ## Data
 
-The raw NASA test files are not committed (56 MB, and the data belongs to NASA). They are
+The raw NASA test files are included in this repository (~56 MB, one file per cell), so the
+notebook runs from a fresh clone without any download step. They are
 data set **5, "Batteries"**, in the
 [NASA Prognostics Center of Excellence Data Set Repository](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/)
-([direct download](https://phm-datasets.s3.amazonaws.com/NASA/5.+Battery+Data+Set.zip)).
-Copy the cells used here into `Data/Raw/`:
+([direct download](https://phm-datasets.s3.amazonaws.com/NASA/5.+Battery+Data+Set.zip)),
+redistributed here unchanged with attribution under the citation below. The cells used are:
 
 ```
 Data/Raw/B0005.mat

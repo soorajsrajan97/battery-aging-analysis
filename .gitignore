@@ -2,4 +2,4 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 *.csv
-Data/Raw/
+Data/Raw/regular_alt_batteries/
