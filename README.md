@@ -4,6 +4,8 @@ Analysis of lithium-ion cell aging from cyclic charge/discharge test data: capac
 fade, State of Health, Remaining Useful Life and an RUL prediction model, built on
 the NASA Li-ion Battery Aging dataset.
 
+![Capacity fade per cell](docs/capacity_fade.png)
+
 ## What it does
 
 - Parses MATLAB `.mat` test files into per-cycle records (voltage, current,
@@ -23,6 +25,7 @@ the NASA Li-ion Battery Aging dataset.
 ```
 battery-aging-analysis/
 ├── Data/Raw/                     # NASA .mat test files, 4 cells (~56 MB)
+├── docs/capacity_fade.png        # Figure used in this README
 ├── README.txt                    # dataset description shipped with the NASA archive
 ├── BatteryAnalysis_main.ipynb    # Analysis notebook, start here
 ├── dataparsing.py                # .mat file -> per-cycle Python records
